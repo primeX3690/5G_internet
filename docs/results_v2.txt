@@ -1,0 +1,18 @@
+
+5 drones, 60 UEs, n78 (TR 38.811 suburban), 8 unseen seeds, 600 s
+policy                outage% fail-out%    RLF      HO  pingpong  pp/HO  HO/UE/min  losses
+a3 (reactive)            2.70      1.60   73.9   859.6     298.9   0.35       1.43     5.0
+a3+pp                    3.14      1.19   73.2   565.5      58.0   0.10       0.94     5.0
+rule (SoC/health)        7.16      1.31   29.2   823.1     261.9   0.32       1.37     5.0
+ai-risk                  2.76      1.49   52.6   861.2     291.2   0.34       1.44     5.0
+ai-risk+pp               3.28      1.09   52.1   577.9      58.1   0.10       0.96     5.0
+set-ppo                  2.42      1.53   58.5   866.8     282.1   0.33       1.44     5.0
+
+8 drones, 60 UEs, n78 (TR 38.811 suburban), 6 unseen seeds, 600 s
+policy                outage% fail-out%    RLF      HO  pingpong  pp/HO  HO/UE/min  losses
+a3 (reactive)            2.73      1.33   67.8   692.3     238.2   0.34       1.15     7.8
+a3+pp                    3.50      1.02   68.5   466.8      49.0   0.10       0.78     7.8
+rule (SoC/health)        7.47      1.10   34.7   655.2     206.8   0.32       1.09     7.8
+ai-risk                  2.87      1.24   50.7   691.3     231.2   0.33       1.15     7.8
+ai-risk+pp               3.68      0.94   52.0   471.8      47.2   0.10       0.79     7.8
+set-ppo                  2.74      1.38   57.0   766.3     277.0   0.36       1.28     7.8

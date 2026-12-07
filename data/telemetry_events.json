@@ -1,0 +1,150 @@
+{
+ "seed": 42,
+ "dt_log_s": 1.0,
+ "columns": [
+  "t",
+  "drone_id",
+  "lat",
+  "lon",
+  "alt_agl_m",
+  "x_m",
+  "y_m",
+  "speed_mps",
+  "vz_mps",
+  "pitch_deg",
+  "roll_deg",
+  "yaw_deg",
+  "wind_mps",
+  "batt_v",
+  "batt_a",
+  "soc",
+  "vib_health",
+  "gps_fix",
+  "c2_link",
+  "status",
+  "sortie"
+ ],
+ "events": [
+  {
+   "t": 112.0,
+   "drone_id": 0,
+   "type": "jam"
+  },
+  {
+   "t": 265.5,
+   "drone_id": 9,
+   "type": "battery"
+  },
+  {
+   "t": 329.0,
+   "drone_id": 0,
+   "type": "crash"
+  },
+  {
+   "t": 352.5,
+   "drone_id": 4,
+   "type": "crash"
+  },
+  {
+   "t": 391.5,
+   "drone_id": 6,
+   "type": "battery"
+  },
+  {
+   "t": 433.5,
+   "drone_id": 5,
+   "type": "battery"
+  },
+  {
+   "t": 447.0,
+   "drone_id": 1,
+   "type": "battery"
+  },
+  {
+   "t": 496.5,
+   "drone_id": 0,
+   "type": "crash"
+  },
+  {
+   "t": 517.0,
+   "drone_id": 8,
+   "type": "crash"
+  },
+  {
+   "t": 519.0,
+   "drone_id": 2,
+   "type": "battery"
+  },
+  {
+   "t": 525.0,
+   "drone_id": 7,
+   "type": "crash"
+  },
+  {
+   "t": 554.0,
+   "drone_id": 5,
+   "type": "jam"
+  },
+  {
+   "t": 574.0,
+   "drone_id": 9,
+   "type": "crash"
+  },
+  {
+   "t": 626.5,
+   "drone_id": 0,
+   "type": "crash"
+  },
+  {
+   "t": 648.5,
+   "drone_id": 4,
+   "type": "crash"
+  },
+  {
+   "t": 710.0,
+   "drone_id": 1,
+   "type": "crash"
+  },
+  {
+   "t": 769.0,
+   "drone_id": 0,
+   "type": "crash"
+  },
+  {
+   "t": 782.0,
+   "drone_id": 3,
+   "type": "battery"
+  },
+  {
+   "t": 877.5,
+   "drone_id": 8,
+   "type": "jam"
+  },
+  {
+   "t": 897.5,
+   "drone_id": 0,
+   "type": "jam"
+  }
+ ],
+ "scenario": {
+  "n_drones": 10,
+  "n_ues": 1,
+  "area_m": 8000.0,
+  "alt_min_m": 100.0,
+  "alt_max_m": 1500.0,
+  "loiter_radius_m": 300.0,
+  "fc_hz": 3500000000.0,
+  "scs_hz": 30000.0,
+  "bw_hz": 20000000.0,
+  "tx_dbm": 36.0,
+  "env": "suburban",
+  "rain_mmph": 0.0,
+  "dt": 0.5,
+  "horizon_s": 900.0,
+  "respawn_s": 60.0,
+  "fault_prob": 0.7,
+  "precursor_prob": 0.8,
+  "crash_share": 0.6,
+  "gust_max_mps": 15.0
+ }
+}

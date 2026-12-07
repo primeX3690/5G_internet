@@ -1,0 +1,11 @@
+[package]
+name = "ntn_core"
+version = "0.2.0"
+edition = "2021"
+description = "PRIME NTN core (Rust port): Doppler/TA, set-policy handover (float + Q12 fixed-point)"
+license = "LicenseRef-Proprietary"
+publish = false
+# Copyright (c) 2026 Raghavendra Pratap Singh. All rights reserved. Proprietary & confidential.
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,28 @@
+{
+ "source": "/tmp/px4/sample_px4_events.ulg",
+ "columns": [
+  "t",
+  "drone_id",
+  "lat",
+  "lon",
+  "alt_agl_m",
+  "x_m",
+  "y_m",
+  "speed_mps",
+  "vz_mps",
+  "pitch_deg",
+  "roll_deg",
+  "yaw_deg",
+  "wind_mps",
+  "batt_v",
+  "batt_a",
+  "soc",
+  "vib_rms_mps2",
+  "vib_health",
+  "gps_fix",
+  "c2_link",
+  "status",
+  "sortie"
+ ],
+ "events": []
+}

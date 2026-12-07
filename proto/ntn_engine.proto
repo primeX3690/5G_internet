@@ -1,0 +1,58 @@
+// Copyright (c) 2026 Raghavendra Pratap Singh. All rights reserved. Proprietary & confidential.
+// PRIME NTN Engine - external decision/compensation service. No OAI/srsRAN code is linked or imported:
+// the RAN side talks to this service over gRPC (typically via an O-RAN E2 xApp shim).
+syntax = "proto3";
+package prime.ntn.v1;
+
+service NtnEngine {
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc GetCompensation(CompensationRequest) returns (CompensationResponse);
+  rpc DecideHandover(HandoverRequest) returns (HandoverDecision);
+  // One long-lived stream per gNB: send measurement snapshots, receive decisions (same order).
+  rpc StreamHandover(stream HandoverRequest) returns (stream HandoverDecision);
+}
+
+message HealthRequest {}
+message HealthResponse { bool ok = 1; string version = 2; bool ppo_loaded = 3; bool risk_loaded = 4; int32 n_drones = 5; }
+
+message Lla { double lat_deg = 1; double lon_deg = 2; double alt_m = 3; }
+message LeoOrbit { double altitude_m = 1; double inclination_deg = 2; double raan_deg = 3; double phase_deg = 4; }
+message AerialPlatform {            // drone / HAPS / tethered aerostat
+  Lla position = 1;
+  double vel_east_mps = 2; double vel_north_mps = 3; double vel_up_mps = 4;
+}
+
+message CompensationRequest {
+  oneof platform { LeoOrbit leo = 1; AerialPlatform aerial = 2; }
+  double t_s = 3;                   // used for LEO propagation
+  double fc_hz = 4;                 // e.g. 3.5e9 (n78)
+  double scs_hz = 5;                // e.g. 30e3
+  Lla ue = 6;
+  Lla cell_ref = 7;                 // beam / cell reference point
+  double feeder_delay_s = 8;
+}
+message CompensationResponse {
+  double doppler_ue_hz = 1; double doppler_ref_hz = 2; double residual_doppler_hz = 3; bool residual_ok = 4;
+  double delay_ue_s = 5; double ta_ue_specific_s = 6; double ta_common_s = 7; double ta_drift_s_per_s = 8;
+  double differential_delay_s = 9; int32 k_offset_slots = 10; double elevation_deg = 11;
+}
+
+enum PolicyKind { POLICY_UNSPECIFIED = 0; POLICY_AI_RISK = 1; POLICY_PPO = 2; }
+enum HandoverMode { MODE_NONE = 0; MODE_CONDITIONAL = 1; MODE_HARD = 2; }
+
+message DroneState {
+  int32 drone_id = 1; bool online = 2; double sinr_db = 3;
+  optional double sinr_filt_db = 5;   // L3-filtered SINR (defaults to sinr_db when absent)
+  // [soc, drain_per_min, health, health_slope, wind_mps, time_to_empty_norm]
+  repeated float features = 4;
+}
+message HandoverRequest {
+  int32 ue_id = 1; int32 serving = 2; double dt_s = 3; PolicyKind policy = 4;
+  optional int32 prev_serving = 6;  // drone served before the last handover (anti-ping-pong)
+  optional double since_ho_s = 7;   // seconds since the last handover (absent = long ago)
+  repeated DroneState drones = 5;   // must be dense: index == drone_id
+}
+message HandoverDecision {
+  bool handover = 1; int32 target = 2; HandoverMode mode = 3;
+  repeated float risk = 4; int32 ppo_action = 5; PolicyKind policy_used = 6;
+}

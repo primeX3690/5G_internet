@@ -1,0 +1,22 @@
+[project]
+name = "ntn-engine"
+version = "0.3.0"
+description = "PRIME 5G-NTN Engine: Doppler/delay compensation + AI dynamic handover (external O-RAN xApp-style layer)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+license = { text = "Proprietary" }
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100", "uvicorn>=0.23", "grpcio>=1.60", "protobuf>=4.25", "cryptography>=42"]
+dev = ["pytest>=7", "httpx>=0.24", "grpcio-tools>=1.60", "pyulog>=1.0"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

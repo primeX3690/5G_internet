@@ -1,0 +1,11 @@
+Walker-delta 720/24/1, 600 km, 53 deg, mask 25 deg, S-band 2 GHz, 60 min, dt 5 s
+ lat policy            HO/h  int[s]  conn%    el |fd|kHz  dTA us  maxTA dfd kHz Koff
+   0 max_elev          36.0      97  100.0  54.9    24.8     488    757    39.7    9
+   0 longest_visible   16.0     219  100.0  43.3    40.1    1678   3308    62.8    9
+   0 balanced          16.0     219  100.0  43.3    40.1    1678   3308    62.8    9
+  13 max_elev          22.0     160  100.0  54.4    36.1     678    888    57.1    9
+  13 longest_visible   17.0     210  100.0  45.3    39.9    2560   3657    61.3    9
+  13 balanced          17.0     210  100.0  43.7    39.9    2385   3385    60.9    9
+  45 max_elev          44.0      81  100.0  65.4    30.2     340    515    35.5    9
+  45 longest_visible   14.0     245  100.0  44.9    39.8    1377   3530    68.8    9
+  45 balanced          14.0     245  100.0  43.0    39.8    1050   1988    67.9    9
