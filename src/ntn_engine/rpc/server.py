@@ -61,8 +61,36 @@ class NtnEngineServicer(pbg.NtnEngineServicer):
             yield self._decide(r, context)
 
 
+class RanControlServicer(pbg.NtnRanControlServicer):
+    def __init__(self, broker):
+        self.broker = broker
+
+    def StreamRanCommands(self, request, context):
+        import queue
+        q = self.broker.subscribe()
+        try:
+            context.send_initial_metadata(())          # lets clients know the subscription is live
+            while context.is_active():
+                try:
+                    m = q.get(timeout=0.2)
+                except queue.Empty:
+                    continue
+                if request.ue_id and m.get("ue_id") != request.ue_id:
+                    continue
+                base = dict(ue_id=m.get("ue_id", 0), t_unix=m.get("t_unix", 0.0))
+                if m["type"] == "doppler":
+                    yield pb.RanCommand(cell_id=m["cell_id"], doppler=pb.DopplerPrecomp(
+                        doppler_hz=m["doppler_hz"], precomp_hz=m["precomp_hz"], rate_hz_s=m["rate_hz_s"],
+                        ta_ue_ms=m["ta_ue_ms"], k_offset_slots=m["k_offset"]), **base)
+                elif m["type"] == "handover":
+                    yield pb.RanCommand(cell_id=m["target_cell"], handover=pb.HandoverCommand(
+                        target_cell_id=m["target_cell"], conditional=m["conditional"]), **base)
+        finally:
+            self.broker.unsubscribe(q)
+
+
 def build_server(port=0, svc=None, max_workers=4, tls: TlsConfig | None = None, tokens: TokenStore | None = None,
-                 allow_insecure_auth=False, host="127.0.0.1", public_methods=frozenset()):
+                 allow_insecure_auth=False, host="127.0.0.1", public_methods=frozenset(), ran_broker=None):
     """tls=None => plaintext (lab only). Tokens over plaintext are refused unless allow_insecure_auth (tests only)."""
     if tokens is not None and tls is None and not allow_insecure_auth:
         raise ValueError("refusing to accept bearer tokens over a plaintext channel; configure TLS")
@@ -70,6 +98,8 @@ def build_server(port=0, svc=None, max_workers=4, tls: TlsConfig | None = None, 
     s = grpc.server(futures.ThreadPoolExecutor(max_workers=max_workers), interceptors=interceptors,
                     options=[("grpc.max_receive_message_length", 1 << 20)])
     pbg.add_NtnEngineServicer_to_server(NtnEngineServicer(svc), s)
+    if ran_broker is not None:              # each open stream occupies one worker thread
+        pbg.add_NtnRanControlServicer_to_server(RanControlServicer(ran_broker), s)
     p = s.add_secure_port(f"{host}:{port}", tls.server_credentials()) if tls else s.add_insecure_port(f"{host}:{port}")
     return s, p
 

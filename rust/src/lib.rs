@@ -2,6 +2,8 @@
 //! PRIME NTN core, Rust port of c_core/ (std; the fixed-point network needs no libm).
 //! Observation/action contract must match src/ntn_engine/rl/obs.py and c_core/ntn_core.c.
 pub mod weights;
+#[cfg(feature = "ffi")]
+pub mod ffi;
 use weights::*;
 
 pub const C_MPS: f64 = 299_792_458.0;

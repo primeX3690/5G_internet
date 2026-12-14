@@ -25,3 +25,8 @@ gRPC TLS/mTLS + token auth; PX4 ULog converter validated on real public logs; LE
 10. PX4 SITL + Gazebo (not installed); real flights
 11. LEON/ARM/RISC-V hardware or QEMU runs; radiation testing; no_std/embedded Rust build (cargo and targets unavailable)
 12. Patent filing and legal licence opinion; confirming [unverified] spec items against the full 3GPP documents
+
+## v0.4 (see HITL_GUIDE.md)
+Claude can still do: OCUDU metrics -> read_kpm and E2SM-RC handover; TR 38.811 NTN-TDL fading profiles; retrain the policy on satellite cells.
+Needs your data: modem model and its metric output; exact OCUDU commit; flight and SDR logs.
+Cannot be done here: PX4 SITL/QGC, OCUDU + UE attach, SDRs, Pixhawk UART, Pi/Jetson hardware, Windows DLL execution.

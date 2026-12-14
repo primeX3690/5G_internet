@@ -41,4 +41,8 @@ Risk-aware AI + anti-ping-pong vs reactive A3 (5 drones, 60 UEs): **-29% link fa
 at ~+0.6 points total coverage outage. Set-PPO: -21% link failures, best total outage, but no ping-pong reduction. Hand-tuned rule: fewest failures, but 2.7x outage.
 Drone Doppler is ~200 Hz (not a bottleneck at n78/30 kHz); Doppler/TA compensation matters for LEO. Rain is negligible at 3.5 GHz.
 
+## v0.4: SITL -> HITL -> SDK
+MAVLink bridge, OCUDU/srsRAN hook, ZeroMQ RF channel emulator, 50 Hz loop + watchdog, Pi/Jetson daemon, licensed SDK.
+Start with **docs/HITL_GUIDE.md** (it also lists what has NOT been tested on real hardware).
+
 Docs: `docs/ARCHITECTURE.md`, `RESULTS.md`, `CHANNEL_MODEL.md`, `REL17_AUDIT.md`, `LEO.md`, `EMBEDDED.md`, `SECURITY.md`, `LICENSING.md`, `REMAINING.md`; `ip/`.

@@ -56,3 +56,17 @@ message HandoverDecision {
   bool handover = 1; int32 target = 2; HandoverMode mode = 3;
   repeated float risk = 4; int32 ppo_action = 5; PolicyKind policy_used = 6;
 }
+
+// Live RAN control feed (added in v0.4; NtnEngine above is unchanged).
+service NtnRanControl {
+  rpc StreamRanCommands(RanSubscribe) returns (stream RanCommand);
+}
+message RanSubscribe { int32 ue_id = 1; }   // 0 = all UEs
+message DopplerPrecomp {
+  double doppler_hz = 1; double precomp_hz = 2; double rate_hz_s = 3; double ta_ue_ms = 4; int32 k_offset_slots = 5;
+}
+message HandoverCommand { int32 target_cell_id = 1; bool conditional = 2; }
+message RanCommand {
+  int32 ue_id = 1; int32 cell_id = 2; double t_unix = 3;
+  oneof body { DopplerPrecomp doppler = 4; HandoverCommand handover = 5; }
+}

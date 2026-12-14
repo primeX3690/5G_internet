@@ -8,7 +8,8 @@ import grpc
 
 log = logging.getLogger("ntn.audit")
 SCOPES = {"health", "compensation", "handover"}
-METHOD_SCOPE = {"Health": "health", "GetCompensation": "compensation", "DecideHandover": "handover", "StreamHandover": "handover"}
+METHOD_SCOPE = {"Health": "health", "GetCompensation": "compensation", "DecideHandover": "handover", "StreamHandover": "handover",
+                "StreamRanCommands": "ran"}      # "ran" is opt-in: not part of the default SCOPES
 
 
 def generate_token(nbytes: int = 32) -> tuple[str, str]:

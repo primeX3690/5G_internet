@@ -9,3 +9,13 @@ publish = false
 
 [lib]
 path = "src/lib.rs"
+# rlib for Rust users; cdylib for a licensed .so / .dll:  cargo build --release --features ffi
+crate-type = ["rlib", "cdylib"]
+
+[features]
+ffi = []      # C ABI, gated by the same Ed25519 licence check as the C SDK (needs a C compiler)
+
+[profile.release]
+strip = true
+lto = true
+panic = "abort"

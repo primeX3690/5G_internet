@@ -1,0 +1,22 @@
+[Unit]
+Description=PRIME NTN HITL edge daemon
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/ntn-hitl.env
+ExecStart=/usr/bin/ntn_hitl $NTN_ARGS
+DynamicUser=yes
+SupplementaryGroups=dialout
+AmbientCapabilities=CAP_SYS_NICE CAP_IPC_LOCK
+LimitMEMLOCK=infinity
+LimitRTPRIO=50
+StateDirectory=ntn-hitl
+WorkingDirectory=/var/lib/ntn-hitl
+Restart=on-failure
+RestartSec=1
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

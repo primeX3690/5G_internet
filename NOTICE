@@ -1,3 +1,5 @@
 PRIME NTN Engine - Copyright (c) 2026 Raghavendra Pratap Singh. All rights reserved.
 Owner of record (pre-incorporation): Raghavendra Pratap Singh (trading name "PRIME", unregistered).
 Third-party licences: see requirements (NumPy BSD-3, protobuf BSD-3, gRPC Apache-2.0, FastAPI MIT, pytest MIT).
+Bundled: Monocypher 4.0.2 (c_core/third_party/monocypher, BSD-2-Clause OR CC0; see LICENCE.md there).
+Runtime, not bundled: pymavlink (LGPL-3.0), pyzmq (BSD), websockets (BSD), cryptography (Apache-2.0/BSD).
